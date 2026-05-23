@@ -1,0 +1,52 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Weather Lite API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/forecast": {
+      "get": {
+        "operationId": "getForecast",
+        "summary": "Get a weather forecast for a location.",
+        "parameters": [
+          {
+            "name": "location",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Forecast response"
+          }
+        }
+      }
+    },
+    "/alerts": {
+      "post": {
+        "operationId": "createWeatherAlert",
+        "summary": "Create a weather alert subscription.",
+        "responses": {
+          "201": {
+            "description": "Alert created"
+          }
+        }
+      }
+    }
+  }
+}
+

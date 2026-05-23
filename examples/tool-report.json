@@ -1,0 +1,26 @@
+{
+  "server": "weather-lite",
+  "source": "examples/weather-lite.openapi.json",
+  "generated_tools": [
+    {
+      "name": "get_forecast",
+      "method": "GET",
+      "path": "/forecast",
+      "risk": "read_only",
+      "score": 9,
+      "decision": "generate"
+    },
+    {
+      "name": "create_weather_alert",
+      "method": "POST",
+      "path": "/alerts",
+      "risk": "sends_message",
+      "score": 7,
+      "decision": "generate_with_confirmation"
+    }
+  ],
+  "warnings": [
+    "POST /alerts creates an external subscription and should require preview plus confirmation."
+  ]
+}
+
