@@ -9,6 +9,15 @@
       "url": "https://xquik.com"
     }
   ],
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  },
   "paths": {
     "/api/v1/x/tweets/search": {
       "get": {
@@ -51,6 +60,11 @@
       "post": {
         "operationId": "composeTweet",
         "summary": "Compose, refine, or score a tweet draft.",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
