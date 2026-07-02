@@ -20,6 +20,8 @@ python -m pip install -e .
 mcp-safegen inspect examples/weather-lite.openapi.json --name weather-lite
 ```
 
+The examples also include `examples/xquik-social.openapi.json`, which exercises a read-only search endpoint and an authenticated compose endpoint from a real OpenAPI 3.1 spec.
+
 Generated output:
 
 ```text
